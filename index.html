@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoCase 購物體驗調查</title>
+    <style>
+        /* 基礎設定 */
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e67e22; 
+            --bg-color: #f4f4f4;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --ai-bg: #f0f8ff; 
+            --ai-border: #bcdff1;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 900px; 
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: relative;
+            margin-bottom: 60px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .product-page {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .product-image-area {
+            flex: 1;
+            min-width: 280px;
+            background-color: #eee;
+            aspect-ratio: 1/1;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 20px;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .phone-case-mock {
+            width: 140px;
+            height: 280px;
+            border: 4px solid #333;
+            border-radius: 20px;
+            background-color: #a3d2ca;
+            position: relative;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .product-info-area {
+            flex: 1.2;
+            min-width: 280px;
+        }
+
+        .product-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            font-size: 28px;
+            color: #d32f2f;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .product-tags {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background-color: #f0f0f0;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .buy-btn-mock {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .ai-assistant-box {
+            background-color: var(--ai-bg);
+            border: 1px solid var(--ai-border);
+            border-radius: 8px;
+            padding: 15px;
+            position: relative;
+        }
+
+        .ai-assistant-box::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            border-width: 0 10px 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent var(--ai-border) transparent;
+        }
+
+        .ai-header-small {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #0056b3;
+        }
+
+        .ai-content-text {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.5;
+        }
+
+        .highlight-text {
+            background-color: #fff3cd;
+            padding: 0 4px;
+            border-radius: 2px;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background-color: #eee;
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: #2c3e50;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        h1, h2 { color: var(--primary-color); }
+        h1 { font-size: 24px; text-align: center; }
+        h2 { font-size: 18px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+
+        .instruction {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 10px;
+        }
+
+        .radio-label:hover { background-color: #f9f9f9; }
+        .radio-label input { margin-right: 12px; transform: scale(1.2); }
+
+        .rank-item {
+            padding: 12px;
+            background: white;
+            border: 1px solid #eee;
+            margin-bottom: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 6px;
+        }
+
+        .rank-item.selected {
+            background-color: #e8f6f3;
+            border-color: #27ae60;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .rank-badge {
+            background: #eee;
+            color: #666;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .rank-item.selected .rank-badge { background: #27ae60; color: white; }
+
+        .loading-screen { text-align: center; padding: 60px 0; }
+        .spinner {
+            width: 40px; height: 40px;
+            border: 4px solid #f3f3f3; border-top: 4px solid #3498db;
+            border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .scale-group { margin-bottom: 30px; background: #fff; padding: 15px; border-radius: 8px; }
+        .scale-question { margin-bottom: 15px; font-weight: bold; }
+        .scale-options { display: flex; justify-content: space-between; }
+        .scale-option { flex: 1; text-align: center; }
+        .scale-option label {
+            display: block; padding: 10px 0;
+            border: 1px solid #eee; margin: 0 2px;
+            cursor: pointer; border-radius: 4px;
+        }
+        .scale-option input:checked + label { background-color: var(--primary-color); color: white; }
+        .scale-labels { display: flex; justify-content: space-between; font-size: 12px; color: #888; margin-top: 5px; }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            flex: 1;
+            max-width: 200px;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.9; }
+        
+        .btn-prev {
+            background-color: #95a5a6; 
+        }
+
+        .hidden { display: none; }
+        .error-msg { color: red; text-align: center; display: none; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="progress-bar" id="mainProgress">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <div id="page1" class="page">
+            <h1>購物體驗研究調查</h1>
+            <div class="instruction">
+                <p>您好，我們正在進行一項關於「AI 輔助購物」的研究。過程採匿名進行，只需約 3-5 分鐘。</p>
+            </div>
+            <h2>Q1. 請問您的身份？</h2>
+            <label class="radio-label"><input type="radio" name="identity" value="student"> 學生 (含碩博)</label>
+            <label class="radio-label"><input type="radio" name="identity" value="fresh_grad"> 社會新鮮人 (畢業3年內)</label>
+            <label class="radio-label"><input type="radio" name="identity" value="other"> 以上皆非</label>
+            <div id="error1" class="error-msg">請選擇一項</div>
+            <div class="btn-group">
+                <button class="btn" onclick="nextPage(1)">開始</button>
+            </div>
+        </div>
+
+        <div id="page2" class="page hidden">
+            <div class="instruction">
+                <strong>情境想像：</strong><br>
+                您的手機殼壞了，現在急需買一個新的（預算 1000-1500元）。<br>
+                您來到 <strong>EcoCase</strong> 網站，這家店有個 <strong>「購物小幫手」</strong> 會幫您介紹產品。
+            </div>
+            <h2>Q2. 買手機殼時，您最在意什麼？</h2>
+            <p style="font-size:14px; color:#666;">請點擊以下選項進行排序（1 = 最在意）：</p>
+            <div id="rankContainer">
+                <div class="rank-item" onclick="toggleRank(this, '耐用度')"><span>🛡️ 耐用度 (摔了不會壞)</span><span class="rank-badge"></span></div>
+                <div class="rank-item" onclick="toggleRank(this, '環保材質')"><span>🌱 環保材質 (對地球好)</span><span class="rank-badge"></span></div>
+                <div class="rank-item" onclick="toggleRank(this, '價格')"><span>💰 價格 (CP值高)</span><span class="rank-badge"></span></div>
+                <div class="rank-item" onclick="toggleRank(this, '設計感')"><span>🎨 設計感 (好看)</span><span class="rank-badge"></span></div>
+            </div>
+            <div style="text-align: right; margin-top:5px; font-size:12px; cursor:pointer; text-decoration:underline;" onclick="resetRank()">重置排序</div>
+            <div id="error2" class="error-msg">請排序所有選項</div>
+            
+            <div class="btn-group">
+                <button class="btn btn-prev" onclick="prevPage(2)">上一步</button>
+                <button class="btn" onclick="nextPage(2)">下一步</button>
+            </div>
+        </div>
+
+        <div id="page3" class="page hidden">
+            <div class="loading-screen">
+                <div class="spinner"></div>
+                <h3 id="loadingText">正在搜尋適合您的商品...</h3>
+            </div>
+        </div>
+
+        <div id="page4" class="page hidden">
+            <div id="stimuliContainer"></div>
+            <div style="text-align:center; margin-top:30px; font-size:14px; color:#666;">
+                (請仔細閱讀上方商品資訊與小幫手建議)
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-prev" onclick="prevPage(4)">重新設定偏好</button>
+                <button class="btn" onclick="nextPage(4)">我看完了，下一步</button>
+            </div>
+        </div>
+
+        <div id="page5" class="page hidden">
+            <h2>請問您對剛才商品的看法...</h2>
+            <div class="scale-group">
+                <div class="scale-question">Q3. [確認題] 為了確認您有在看，請這一題直接選「非常不同意」。</div>
+                <div class="scale-options">
+                    <script>for(let i=1;i<=7;i++) document.write(`<div class="scale-option"><input type="radio" name="imc" id="imc${i}" value="${i}" hidden><label for="imc${i}">${i}</label></div>`)</script>
+                </div>
+                <div class="scale-labels"><span>非常不同意</span><span>非常同意</span></div>
+            </div>
+            <div class="scale-group">
+                <div class="scale-question">Q4. 我覺得這個購物小幫手提供的資訊很客觀、可信。</div>
+                <div class="scale-options">
+                    <script>for(let i=1;i<=7;i++) document.write(`<div class="scale-option"><input type="radio" name="trust1" id="t1${i}" value="${i}" hidden><label for="t1${i}">${i}</label></div>`)</script>
+                </div>
+                <div class="scale-labels"><span>非常不同意</span><span>非常同意</span></div>
+            </div>
+            <div class="scale-group">
+                <div class="scale-question">Q5. 我覺得這個小幫手是真的想幫我選適合的東西，而不是只想推銷。</div>
+                <div class="scale-options">
+                    <script>for(let i=1;i<=7;i++) document.write(`<div class="scale-option"><input type="radio" name="trust2" id="t2${i}" value="${i}" hidden><label for="t2${i}">${i}</label></div>`)</script>
+                </div>
+                <div class="scale-labels"><span>非常不同意</span><span>非常同意</span></div>
+            </div>
+            <div class="scale-group">
+                <div class="scale-question">Q6. 看完介紹後，我會想買這款手機殼。</div>
+                <div class="scale-options">
+                    <script>for(let i=1;i<=7;i++) document.write(`<div class="scale-option"><input type="radio" name="pi1" id="pi1_${i}" value="${i}" hidden><label for="pi1_${i}">${i}</label></div>`)</script>
+                </div>
+                <div class="scale-labels"><span>非常不同意</span><span>非常同意</span></div>
+            </div>
+            <div class="scale-group">
+                <div class="scale-question">Q7. 即使有其他更便宜的選擇，我仍會優先考慮這款產品。</div>
+                <div class="scale-options">
+                    <script>for(let i=1;i<=7;i++) document.write(`<div class="scale-option"><input type="radio" name="pi2" id="pi2_${i}" value="${i}" hidden><label for="pi2_${i}">${i}</label></div>`)</script>
+                </div>
+                <div class="scale-labels"><span>非常不同意</span><span>非常同意</span></div>
+            </div>
+            <div class="scale-group">
+                <div class="scale-question">Q8. 我會推薦有需要的朋友參考這款產品。</div>
+                <div class="scale-options">
+                    <script>for(let i=1;i<=7;i++) document.write(`<div class="scale-option"><input type="radio" name="pi3" id="pi3_${i}" value="${i}" hidden><label for="pi3_${i}">${i}</label></div>`)</script>
+                </div>
+                <div class="scale-labels"><span>非常不同意</span><span>非常同意</span></div>
+            </div>
+            <div id="error5" class="error-msg">請回答所有問題</div>
+            <div class="btn-group">
+                <button class="btn btn-prev" onclick="prevPage(5)">回上一頁看商品</button>
+                <button class="btn" onclick="nextPage(5)">下一步</button>
+            </div>
+        </div>
+
+        <div id="page6" class="page hidden">
+            <h2>最後幾個小問題</h2>
+            <div class="scale-group">
+                <div class="scale-question">Q9. 剛才的小幫手主要強調什麼好處？</div>
+                <label class="radio-label"><input type="radio" name="check1" value="self"> 對我個人的好處（如省錢、耐用）</label>
+                <label class="radio-label"><input type="radio" name="check1" value="altruistic"> 對環境的好處（如環保、愛地球）</label>
+                <label class="radio-label"><input type="radio" name="check1" value="dual"> 兩個都有強調</label>
+            </div>
+            <div class="scale-group">
+                <div class="scale-question">Q10. 我覺得刚才的推薦內容是專門為我量身打造的。</div>
+                <div class="scale-options">
+                    <script>for(let i=1;i<=7;i++) document.write(`<div class="scale-option"><input type="radio" name="check2" id="c2${i}" value="${i}" hidden><label for="c2${i}">${i}</label></div>`)</script>
+                </div>
+                <div class="scale-labels"><span>非常不同意</span><span>非常同意</span></div>
+            </div>
+            <div class="scale-group">
+                <div class="scale-question">Q11. 您的性別</div>
+                <div style="display:flex; gap:10px;">
+                    <label class="radio-label" style="flex:1"><input type="radio" name="gender" value="m"> 男</label>
+                    <label class="radio-label" style="flex:1"><input type="radio" name="gender" value="f"> 女</label>
+                </div>
+            </div>
+            <div id="error6" class="error-msg">請填寫完整</div>
+            <div class="btn-group">
+                <button class="btn btn-prev" onclick="prevPage(6)">上一步</button>
+                <button class="btn" id="submitBtn" onclick="submitSurvey()">送出問卷</button>
+            </div>
+        </div>
+
+        <div id="page7" class="page hidden">
+            <div style="text-align:center; padding:50px 0;">
+                <h1 style="color:var(--accent-color);">填答完成！</h1>
+                <p>非常感謝您的幫忙。</p>
+                <p style="font-size:12px; color:#ccc;">(您可以關閉此視窗了)</p>
+            </div>
+        </div>
+
+        <div id="pageEnd" class="page hidden">
+            <div style="text-align:center; padding:50px 0;">
+                <h2>感謝關注</h2>
+                <p>很抱歉，您的資格不符，問卷到此結束。</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 設定區 ---
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby4n3PTjaJ_6bcdP6v-h0Mt2t2bBS-0yqNdvYc3Ft0DJh4XAMrNLE7xKrESpvm7toqjlw/exec'; 
+        // --------------
+
+        let userPreference = "";
+        let assignedGroup = "";
+        let rankCount = 0;
+        let responseData = {};
+
+        const groupMapping = {
+            'A': 'A (高適配/利己)', 'B': 'B (高適配/利他)', 'C': 'C (高適配/雙重)',
+            'D': 'D (低適配/利己)', 'E': 'E (低適配/利他)', 'F': 'F (低適配/雙重)'
+        };
+
+        function toggleRank(el, val) {
+            if (el.classList.contains('selected')) return;
+            if (rankCount >= 4) return;
+            rankCount++;
+            el.classList.add('selected');
+            el.querySelector('.rank-badge').textContent = rankCount;
+            if (rankCount === 1) userPreference = val;
+        }
+
+        function resetRank() {
+            rankCount = 0; userPreference = "";
+            document.querySelectorAll('.rank-item').forEach(e => {
+                e.classList.remove('selected'); e.querySelector('.rank-badge').textContent = "";
+            });
+        }
+
+        function prevPage(current) {
+            if (current === 4) { gotoPage(2); return; }
+            gotoPage(current - 1);
+        }
+
+        function nextPage(p) {
+            if (p===1 && !document.querySelector('input[name="identity"]:checked')) return showError(1, "請選擇");
+            if (p===1 && document.querySelector('input[name="identity"]:checked').value === "other") return gotoPage('pageEnd');
+            if (p===2) {
+                if (rankCount < 4) return showError(2, "請完成排序");
+                gotoPage(3); simulateAI(); return;
+            }
+            if (p===5) {
+                const names = ['imc', 'trust1', 'trust2', 'pi1', 'pi2', 'pi3'];
+                for(let n of names) if(!document.querySelector(`input[name="${n}"]:checked`)) return showError(5, "請回答所有問題");
+                responseData.imc = document.querySelector('input[name="imc"]:checked').value;
+                responseData.trust1 = document.querySelector('input[name="trust1"]:checked').value;
+                responseData.trust2 = document.querySelector('input[name="trust2"]:checked').value;
+                responseData.pi1 = document.querySelector('input[name="pi1"]:checked').value;
+                responseData.pi2 = document.querySelector('input[name="pi2"]:checked').value;
+                responseData.pi3 = document.querySelector('input[name="pi3"]:checked').value;
+            }
+            gotoPage(p+1);
+        }
+
+        function gotoPage(id) {
+            if (typeof id === 'number') id = 'page' + id;
+            document.querySelectorAll('.page').forEach(e => e.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            window.scrollTo(0,0);
+            updateProgress(id);
+        }
+
+        function updateProgress(id) {
+            const map = {'page1':10, 'page2':30, 'page3':50, 'page4':60, 'page5':80, 'page6':90, 'page7':100};
+            if(map[id]) document.getElementById('progressBar').style.width = map[id] + '%';
+        }
+
+        function showError(p, msg) { document.getElementById('error'+p).style.display = 'block'; }
+
+        function simulateAI() {
+            if (assignedGroup) { renderProduct(assignedGroup); gotoPage(4); return; }
+            setTimeout(() => { document.getElementById('loadingText').innerText = "找到最佳匹配商品！"; }, 1500);
+            setTimeout(() => {
+                const groups = ['A','B','C','D','E','F'];
+                assignedGroup = groups[Math.floor(Math.random()*6)];
+                renderProduct(assignedGroup);
+                gotoPage(4);
+            }, 2500);
+        }
+
+        function renderProduct(group) {
+            const isHighFit = ['A','B','C'].includes(group);
+            const type = (group==='A'||group==='D') ? 'self' : (group==='B'||group==='E') ? 'alt' : 'dual';
+            const intro = isHighFit ? `「我看你剛才好像很在意 <span class="highlight-text">${userPreference}</span>，這款手機殼剛好符合你的需求！」` : `「這款是我們網站現在賣最好的手機殼，推薦給你看看！」`;
+            let content = "";
+            if (type === 'self') {
+                content = `<li><strong>摔了也不怕：</strong>通過軍規 1.2 公尺防摔測試。</li><li><strong>省下維修費：</strong>幫你省下 3,000 元維修費！</li>`;
+            } else if (type === 'alt') {
+                content = `<li><strong>對地球好：</strong>使用環保材質，可以自然分解。</li><li><strong>減少碳排：</strong>生產過程減少了很多碳排放。</li>`;
+            } else {
+                content = `<li><strong>雙贏選擇：</strong>防摔幫你省錢，同時材質還能自然分解。</li><li><strong>保護手機也保護地球：</strong>照顧你的荷包和環境。</li>`;
+            }
+
+            document.getElementById('stimuliContainer').innerHTML = `
+                <div class="product-page">
+                    <div class="product-image-area"><div class="product-image-placeholder"><div class="phone-case-mock"></div><div style="margin-top:15px; font-size:14px; color:#888;">[商品圖片示意]</div></div></div>
+                    <div class="product-info-area">
+                        <h1 class="product-title">EcoCase 極致防護永續手機殼</h1>
+                        <div class="product-tags"><span class="tag">現貨</span><span class="tag">免運費</span></div>
+                        <div class="product-price">NT$ 1,280</div>
+                        <div class="buy-btn-mock">加入購物車</div>
+                        <div class="ai-assistant-box">
+                            <div class="ai-header-small">🤖 EcoCase 購物小幫手</div>
+                            <div class="ai-content-text"><p>${intro}</p><ul style="padding-left:20px;">${content}</ul></div>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        async function submitSurvey() {
+            if (!document.querySelector('input[name="check1"]:checked') || !document.querySelector('input[name="gender"]:checked')) return showError(6, "請填寫完整");
+            
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerText = "傳送中...";
+
+            const data = {
+                id: Date.now().toString().slice(-6),
+                group: assignedGroup,
+                groupDesc: groupMapping[assignedGroup],
+                pref: userPreference,
+                imc: responseData.imc,
+                trust1: responseData.trust1,
+                trust2: responseData.trust2,
+                pi1: responseData.pi1,
+                pi2: responseData.pi2,
+                pi3: responseData.pi3,
+                check1: document.querySelector('input[name="check1"]:checked').value,
+                check2: document.querySelector('input[name="check2"]:checked').value
+            };
+            
+            try {
+                // 傳送到 Google Sheets
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    cache: 'no-cache',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                gotoPage(7);
+            } catch (error) {
+                console.error('Error:', error);
+                alert("傳送失敗，請檢查網路連線後再試一次。");
+                btn.disabled = false;
+                btn.innerText = "重新送出";
+            }
+        }
+    </script>
+</body>
+</html>
